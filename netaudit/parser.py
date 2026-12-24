@@ -7,4 +7,6 @@ def parse_config(text):
     for line in text.splitlines():
         if line.startswith("hostname "):
             device["hostname"] = line.split()[1]
+        elif line.startswith(" transport input") and "telnet" in line:
+            device["telnet"] = True
     return device
