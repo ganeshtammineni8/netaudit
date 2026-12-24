@@ -21,4 +21,9 @@ def parse_config(text):
             device["interfaces"][current_intf]["description"] = line.split(maxsplit=1)[1]
         elif line.startswith(" switchport access vlan "):
             device["interfaces"][current_intf]["access_vlan"] = int(line.split()[3])
+        elif line.startswith(" switchport trunk allowed vlan "):
+            for v in line.split()[4].split(","):
+                device["interfaces"][current_intf]["trunk_vlans"].append(int(v))
+        elif line.startswith(" ip address "):
+            device["interfaces"][current_intf]["ip"] = line.split()[2]
     return device
