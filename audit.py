@@ -2,6 +2,8 @@
 
 Usage: python3 audit.py configs
 """
+import json
+import logging
 import sys
 from pathlib import Path
 
@@ -13,7 +15,10 @@ def load_devices(folder):
     """Read and parse every config in the folder."""
     devices = []
     for path in sorted(Path(folder).glob("*.cfg")):
-        devices.append(parse_config(path.read_text()))
+        try:
+            devices.append(parse_config(path.read_text()))
+        except (OSError, ValueError) as error:
+            logging.error("Skipping %s: %s", path.name, error)
     return devices
 
 
@@ -34,13 +39,15 @@ def run_checks(devices):
 
 
 def main():
-    folder = sys.argv[1]
+    folder = sys.argv[1] if len(sys.argv) > 1 else "configs"
     devices = load_devices(folder)
     findings = run_checks(devices)
     print(f"Audited {len(devices)} devices, {len(findings)} findings")
     for finding in findings:
         print(" ", finding)
+    Path("audit_report.json").write_text(json.dumps(findings, indent=2))
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
