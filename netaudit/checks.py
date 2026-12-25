@@ -43,3 +43,12 @@ def find_duplicate_ips(devices):
         if len(owners) > 1:
             duplicates[ip] = owners
     return duplicates
+
+
+def find_access_ports_without_vlan(device):
+    """Return access ports with no VLAN set. They fall into VLAN 1."""
+    problems = []
+    for name, intf in device["interfaces"].items():
+        if intf["mode"] == "access" and intf["access_vlan"] is None:
+            problems.append(name)
+    return problems

@@ -1,10 +1,11 @@
 # netaudit
 
-Reads Cisco IOS style switch configs from a folder and reports four common problems:
+Reads Cisco IOS style switch configs from a folder and reports five common problems:
 
 - the same IP address used on more than one interface
 - ports using a VLAN that is not defined on the switch
 - interfaces with no description
+- access ports with no VLAN set, which fall into VLAN 1
 - Telnet allowed on the VTY lines
 
 ## Install

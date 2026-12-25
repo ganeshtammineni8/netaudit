@@ -33,6 +33,8 @@ def run_checks(devices):
             findings.append(f"[no-description] {host}: {name}")
         for name, vlan in checks.find_undefined_vlans(device):
             findings.append(f"[undefined-vlan] {host}: {name} uses VLAN {vlan}")
+        for name in checks.find_access_ports_without_vlan(device):
+            findings.append(f"[no-access-vlan] {host}: {name} has no VLAN")
         if checks.uses_telnet(device):
             findings.append(f"[telnet-enabled] {host}: Telnet is allowed")
     return findings
